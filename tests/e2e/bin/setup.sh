@@ -23,7 +23,10 @@ if ! wp core is-installed 2>/dev/null; then
 fi
 wp rewrite structure '/%postname%/' --hard >/dev/null
 wp plugin install woocommerce --activate
+# On a fresh WooCommerce 11.3 the first activation can end without activating anything, so check and retry.
 wp plugin activate wc-planzer-shipping
+wp plugin is-active wc-planzer-shipping || wp plugin activate wc-planzer-shipping
+wp plugin is-active wc-planzer-shipping || { echo "wc-planzer-shipping could not be activated" >&2; exit 1; }
 # Core language packs, so WPLANG can switch the PDF language (S83).
 wp language core install de_DE fr_FR it_IT >/dev/null
 
