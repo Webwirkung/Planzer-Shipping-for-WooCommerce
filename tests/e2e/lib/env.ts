@@ -22,7 +22,7 @@ function compose(args: string[], input?: string | Buffer): string {
 
 /** Runs WP-CLI as www-data and returns stdout. PHP notices go to stderr and are ignored. */
 export function wp(...args: string[]): string {
-  return compose(['exec', '-T', '-u', 'www-data', 'wordpress', 'wp', ...args]).trim();
+  return compose(['exec', '-T', '-u', 'www-data', 'wordpress', 'php', '-d', 'memory_limit=512M', '/usr/local/bin/wp', ...args]).trim();
 }
 
 /** Runs one of fixtures/php/*.php with WP-CLI. */
