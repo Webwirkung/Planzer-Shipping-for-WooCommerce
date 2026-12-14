@@ -262,12 +262,12 @@ Reviewed on 20.11.2026 and kept as intended, so not listed as defects: an order 
 
 | # | Defect | Where |
 |---|---|---|
-| D1 | **Fixed.** Order action (P4) ignores test mode: a real CSV is uploaded and the tracking code has no `TEST_` prefix | `OrderAction.php:37-78` |
-| D2 | **Fixed.** Bulk in test mode returns after the first order already in "Transmit to Planzer"; the rest are skipped and no notice is shown | `BulkAction.php:97` |
+| D1 | **Fixed** (`Transmitter`). Order action (P4) ignores test mode: a real CSV is uploaded and the tracking code has no `TEST_` prefix | `OrderAction.php:37-78` |
+| D2 | **Fixed** (`Transmitter`). Bulk in test mode returns after the first order already in "Transmit to Planzer"; the rest are skipped and no notice is shown | `BulkAction.php:97` |
 | D3 | **Fixed.** A1_40 falls back to the shipping **first** name instead of the billing last name | `DataLoader.php:87` |
-| D5 | **Fixed.** Bulk increments the counter twice per order when it changes the status (gaps in the sequence) | `BulkAction.php:74` + P2 |
+| D5 | **Fixed** (`Transmitter`). Bulk increments the counter twice per order when it changes the status (gaps in the sequence) | `BulkAction.php:74` + P2 |
 | D7 | **Fixed** (`;` becomes `,`, line breaks a space; the file format stays unchanged). CSV values are not escaped: a `;` in an address shifts all following columns. PAKET V17 defines `"` as the quoting mark | `CSV.php` |
-| D8 | **Fixed** (excluded orders get their own notice). Bulk success notice is shown even when orders were excluded or failed | `BulkAction.php:40-57` |
+| D8 | **Fixed** (`Transmitter`: excluded and failed orders get their own notice). Bulk success notice is shown even when orders were excluded or failed | `BulkAction.php:40-57` |
 | D10 | **Fixed.** With deposit notice 2, the deposit text also goes into A1_76, which PAKET V17 defines as the deposit notice for the **pick-up** at the sender. The server has this mapping commented out | `DataLoader.php:108` |
 | D11 | **Fixed.** `dist/scripts/vendor.js` is enqueued on every admin page but the build never creates it (also missing in the 1.0.36 release): a 404 on every admin page | `Config.php:50` |
 

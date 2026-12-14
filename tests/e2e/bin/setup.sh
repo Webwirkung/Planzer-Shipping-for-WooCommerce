@@ -6,7 +6,8 @@ cd "$(dirname "$0")/.."
 
 PORT="${PLANZER_E2E_PORT:-8190}"
 HPOS="${PLANZER_E2E_HPOS:-1}"
-wp() { docker compose exec -T -u www-data wordpress wp "$@"; }
+# The WooCommerce CLI commands need more than the default 128M since WooCommerce 11.3.
+wp() { docker compose exec -T -u www-data wordpress php -d memory_limit=512M /usr/local/bin/wp "$@"; }
 
 [ -d .build/wc-planzer-shipping ] || bin/build-plugin.sh
 
