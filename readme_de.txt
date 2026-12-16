@@ -1,7 +1,7 @@
 === Shipping via Planzer for WooCommerce ===
 Tags: planzer, shipping, e-commerce, store, sales, sell, woo, shop, cart, checkout, woo commerce, Plug & Planzer Paket
 Tested up to: 6.9.4
-Stable tag: 1.0.36
+Stable tag: 1.0.37
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -314,3 +314,14 @@ Wenn eine Bestellung in WooCommerce von Ihnen oder Ihrem Kunden storniert wird, 
 * "Excluded products" now uses the WooCommerce product search
 * Bugfix: Excluded products, shipping methods and shipping classes were ignored when "none" was saved together with them. Note: shops with such a setting will see these exclusions become active after the update, please check the "Other" settings.
 
+= 1.0.37 2026-12-17 =
+
+* Bugfix: The order action "Generate Planzer note and create package" ignored the test mode and sent the order to Planzer
+* Bugfix: The bulk action stopped after the first order in test mode
+* Bugfix: The bulk action raised the package counter twice per order
+* Bulk action: transmitted, excluded and failed orders now get their own notice
+* Status change, order action and bulk action now use the same transmission to Planzer
+* Bugfix: A semicolon or line break in a value (e.g. in the address) shifted the columns of the CSV file
+* Bugfix: Without a shipping last name the CSV file contained the first name, now the billing last name is used
+* Bugfix: The deposit notice for the receiver was also written into the field for the pick-up at the sender
+* Bugfix: Missing script (404) on every admin page
