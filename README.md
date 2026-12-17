@@ -1,7 +1,7 @@
 # Shipping via Planzer for WooCommerce
 Tags: planzer, shipping, e-commerce, store, sales, sell, woo, shop, cart, checkout, woo commerce
 Tested up to: 6.9.4
-tag: 1.0.36
+tag: 1.0.37
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -134,6 +134,9 @@ Yes, your server MUST have the function `eval()` enabled - it is needed to send 
 ### What do I need to use this plugin?
 For this plugin you need a contract with Planzer in advance. In this contract you will find all the information you need to configure the plugin.
 You don't have a contract yet? Become a [Planzer customer](https://planzerhelp.zendesk.com/hc/en-us/requests/new)
+
+### Which WordPress and WooCommerce versions are supported?
+We support and test the plugin with the latest versions of WordPress and WooCommerce. Please keep both up to date.
 
 ### Where can I see the orders?
 You can see all submitted orders [in your Planzer Portal](https://paketversenden.planzergroup.com/myorders).
@@ -354,3 +357,15 @@ If an order is cancelled in WooCommerce by you or your customer, this will not b
 * Bugfix: Settings no longer load all products on every admin, AJAX and REST request (503 on large catalogs)
 * "Excluded products" now uses the WooCommerce product search
 * Bugfix: Excluded products, shipping methods and shipping classes were ignored when "none" was saved together with them. Note: shops with such a setting will see these exclusions become active after the update, please check the "Other" settings.
+
+**1.0.37 2026-12-17**
+
+* Bugfix: The order action "Generate Planzer note and create package" ignored the test mode and sent the order to Planzer
+* Bugfix: The bulk action stopped after the first order in test mode
+* Bugfix: The bulk action raised the package counter twice per order
+* Bulk action: transmitted, excluded and failed orders now get their own notice
+* Status change, order action and bulk action now use the same transmission to Planzer
+* Bugfix: A semicolon or line break in a value (e.g. in the address) shifted the columns of the CSV file
+* Bugfix: Without a shipping last name the CSV file contained the first name, now the billing last name is used
+* Bugfix: The deposit notice for the receiver was also written into the field for the pick-up at the sender
+* Bugfix: Missing script (404) on every admin page
